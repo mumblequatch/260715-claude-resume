@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomas Woodrow — An Audio Drama Studio, Built with Claude</title>
+    <style>
+@import url('https://cdn.jsdelivr.net/gh/fonts-archive/Charter/Charter.css');
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    src: url(fonts/AtkinsonHyperlegibleNext-Regular.woff2) format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    src: url(fonts/AtkinsonHyperlegibleNext-Bold.woff2) format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    src: url(fonts/AtkinsonHyperlegibleNext-Italic.woff2) format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+
+@media (max-width: 600px) {
+    html { font-size: 22px; }
+    body { padding: 2rem 0.75rem; }
+}
+
+body {
+    font-family: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: rgb(25, 25, 25);
+    background: rgb(247, 247, 247);
+    max-width: 38em;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-top: 1.5em;
+    margin-bottom: 0.625em;
+}
+
+h1 { font-size: 1.6rem; color: rgb(51, 51, 51); }
+h2 { font-size: 1.35rem; color: rgb(51, 51, 51); }
+h3 { font-size: 1.15rem; font-weight: bold; color: rgb(51, 51, 51); }
+
+p { margin: 0 0 1em 0; }
+
+blockquote {
+    margin: 1em 0;
+    padding-left: 1.5em;
+    border-left: 3px solid rgb(200, 200, 200);
+    color: rgb(85, 85, 85);
+}
+
+ul, ol { margin: 1em 0; padding-left: 1.5em; }
+li { margin-bottom: 0.3em; }
+
+a { color: rgb(25, 25, 25); text-decoration: underline; }
+a:hover { color: rgb(26, 195, 255); }
+
+code {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.85em;
+    background: rgb(235, 235, 235);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+pre {
+    background: rgb(235, 235, 235);
+    padding: 1em;
+    overflow-x: auto;
+    border-radius: 3px;
+}
+
+pre code { background: none; padding: 0; }
+
+hr { border: none; border-top: 1px solid rgb(200, 200, 200); margin: 2em 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid rgb(200, 200, 200); padding: 0.5em; text-align: left; }
+th { background: rgb(235, 235, 235); }
+
+img { max-width: 100%; height: auto; }
+
+.title-block {
+    text-align: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgb(200, 200, 200);
+}
+
+.title-block h1 { margin: 0 0 1.5em 0; font-size: 1.8rem; }
+.title-block .byline { font-size: 0.9rem; color: rgb(85, 85, 85); margin-bottom: 0.3em; }
+.title-block .author { font-size: 1.15rem; }
+
+#toc {
+    margin-top: 2em;
+    margin-bottom: 0;
+    padding-bottom: 2em;
+    border-bottom: 1px solid rgb(200, 200, 200);
+}
+
+#toc-heading { margin-top: 0; font-size: 1.2rem; color: rgb(51, 51, 51); }
+#toc ol, #toc ul { padding-left: 1.5em; margin: 0; font-family: Charter, Georgia, 'Times New Roman', serif; list-style: none; }
+#toc li { margin-bottom: 0.5em; }
+#toc a { font-family: Charter, Georgia, 'Times New Roman', serif; color: rgb(25, 25, 25); text-decoration: none; }
+#toc a:hover { color: rgb(26, 195, 255); text-decoration: underline; }
+#toc ul ul { margin-top: 0.3em; font-size: 0.9em; }
+#toc ul ul li { margin-bottom: 0.3em; }
+#toc ul ul ul { font-size: 1em; }
+
+.chapter {
+    padding-top: 2em;
+    padding-bottom: 2em;
+    border-bottom: 1px solid rgb(220, 220, 220);
+}
+
+.chapter:last-of-type { border-bottom: none; }
+.chapter h2:first-child { margin-top: 0; }
+
+.back-to-top {
+    display: block;
+    margin-top: 2em;
+    font-size: 0.75rem;
+    color: rgb(153, 153, 153);
+    text-decoration: none;
+}
+
+.back-to-top:hover { color: rgb(26, 195, 255); }
+
+/* ── screenplay layout ──────────────────────────────────────────────── */
+
+body.screenplay {
+    max-width: 6in;
+    line-height: 1.5;
+}
+
+body.screenplay h1 {
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 1.5em;
+}
+
+.scene-heading {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.character {
+    margin-left: 2.2in;
+    margin-bottom: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.dialogue {
+    margin-left: 1in;
+    margin-right: 1.5in;
+    margin-top: 0;
+    margin-bottom: 0.75em;
+}
+
+.parenthetical {
+    margin-left: 1.6in;
+    margin-right: 1.5in;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.character + .dialogue,
+.character + .parenthetical,
+.parenthetical + .dialogue,
+.dialogue + .parenthetical {
+    margin-top: 0;
+}
+
+.dialogue:has(+ .parenthetical),
+.character:has(+ .parenthetical),
+.parenthetical:has(+ .dialogue),
+.parenthetical:has(+ .parenthetical) {
+    margin-bottom: 0;
+}
+
+.action {
+    margin-top: 0;
+    margin-bottom: 0.75em;
+}
+
+.section-label {
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    color: rgb(120, 120, 120);
+}
+
+body.screenplay hr.section-break {
+    margin: 2.5em 0 0.5em 0;
+}
+
+/* ── screenplay responsive: desktop ────────────────────────────────── */
+/* Position content 1.5" from page's left edge (standard screenplay margin).
+   All element offsets above are measured from body's content-box, which now
+   sits at 1.5" from page edge. */
+
+@media (min-width: 769px) {
+    body.screenplay {
+        max-width: 8.5in;
+        padding-left: 1.5in;
+        padding-right: 1in;
+    }
+}
+
+/* ── screenplay responsive: tablet ─────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .dialogue {
+        margin-left: 0.75in;
+        margin-right: 1in;
+    }
+    .parenthetical {
+        margin-left: 1.2in;
+        margin-right: 1in;
+    }
+}
+
+/* ── screenplay responsive: mobile ─────────────────────────────────── */
+
+@media (max-width: 600px) {
+    body.screenplay {
+        max-width: 100%;
+    }
+    .character {
+        margin-left: 0;
+        text-align: center;
+        font-weight: bold;
+    }
+    .dialogue {
+        margin-left: 1em;
+        margin-right: 0;
+    }
+    .parenthetical {
+        margin-left: 2em;
+        margin-right: 0;
+        text-align: left;
+    }
+    /* Action gutters on phones = body's 1.5rem side padding; pull back
+       half of it so action reads at half the margin of everything else. */
+    .action {
+        margin-left: -0.75rem;
+        margin-right: -0.75rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body { color: rgb(204, 204, 204); background: rgb(26, 26, 26); }
+    h1 { color: rgb(224, 224, 224); }
+    h2 { color: rgb(224, 224, 224); }
+    h3 { color: rgb(224, 224, 224); }
+    blockquote { border-left-color: rgb(102, 102, 102); color: rgb(170, 170, 170); }
+    a { color: rgb(204, 204, 204); }
+    code, pre { background: rgb(40, 40, 40); }
+    hr { border-top-color: rgb(102, 102, 102); }
+    th, td { border-color: rgb(102, 102, 102); }
+    th { background: rgb(40, 40, 40); }
+    .title-block { border-bottom-color: rgb(102, 102, 102); }
+    .title-block .byline { color: rgb(170, 170, 170); }
+    #toc { border-bottom-color: rgb(102, 102, 102); }
+    #toc-heading { color: rgb(224, 224, 224); }
+    #toc a { color: rgb(204, 204, 204); }
+    .chapter { border-bottom-color: rgb(51, 51, 51); }
+    .back-to-top { color: rgb(102, 102, 102); }
+    .section-label { color: rgb(153, 153, 153); }
+}
+    </style>
+</head>
+<body class="screenplay">
+<h1 id="thomas-woodrow-an-audio-drama-studio-built-with-claude">Thomas Woodrow — An Audio Drama Studio, Built with Claude</h1>
+<p class="action">I set out to make audio drama and immediately hit friction. The tools didn’t fit the way I wanted to work, and the gap between the writing, the recording, the voice production, and the release was full of manual seams. So I started closing the gaps. Working with Claude, that turned into something larger than I planned: a suite of tools that lets one person write, record, produce, and ship serialized audio drama without ever leaving the way I actually think.</p>
+<p class="action">What follows is both halves of that — the studio I built to remove the friction, and the work it exists to make. The collaboration with Claude runs through all of it, and it’s been productive enough, across enough different kinds of problem, that I thought it was worth showing you.</p>
+<hr class="section-break">
+<h2 id="working-method">Working Method</h2>
+<p class="action">The thing that changed wasn’t that I got faster. It’s that friction became fixable.</p>
+<p class="action">Every creator accumulates a list of inefficiencies they’ve learned to live with — the export that takes six manual steps, the format that won’t talk to the next tool, the thing you do by hand every time because automating it was never worth the week it would cost. You route around them. They become invisible, and they quietly set the ceiling on what one person can make.</p>
+<p class="action">Collaborating with Claude collapsed the cost of fixing them. When I noticed a seam, I could close it that afternoon, not someday. And the effect compounded in a way I didn’t anticipate: fix enough friction points in a row and you’re no longer patching a workflow, you’ve built a new one. The production pipeline in here didn’t come from a design document. It came from solving the next inefficiency, then the next, until the write → record → produce → ship path had no manual seams left in it. The innovation was emergent — the byproduct of never again having to say “that’s just how it is.”</p>
+<p class="action">The division of labor settled into something consistent. On the tooling, Claude worked as a pair-programmer I directed: I set the architecture and the constraints, it wrote to them and flagged where things drifted. Lathe carries that relationship in its own history — a <code>Co-Authored-By: Claude</code> trailer on 55 of 62 commits, and a <code>CLAUDE.md</code> defining what it could and couldn’t decide. On the creative work I kept Claude on a shorter leash and wrote the leash down: the <em>Underworld</em> story bible opens with a dated “Rules for Claude” casting it as archivist, not author — preserve my text as canon, no autonomous synthesis. Different jobs, same principle. I decide what’s true; Claude helps me build toward it fast enough that the building never blocks the making.</p>
+<hr class="section-break">
+<h1 id="act-i-the-studio">Act I — The Studio</h1>
+<p class="action">The tools I built to remove the friction. Most of this is infrastructure for a studio of one: local-first, private, running on my own machine, in daily use.</p>
+<h2 id="lathe-a-native-writing-app-for-structurally-complex-work">Lathe — a native writing app for structurally complex work</h2>
+<p class="action">A macOS desktop app for long-form writing where structure matters — screenplays, serialized scripts, novels. Two-pane outline beside a real editor, with Fountain syntax classification, live decorations, typewriter scrolling, and atomic file I/O. It reads and writes Fountain, txt, md, rtf, and docx, and it hooks directly into the production pipeline: “Apply Conformed Changes” folds machine-generated edits back into the open script. It exists because nothing off the shelf let me hold an outline and a draft in the same view the way I think about them.</p>
+<p class="action"><em>Tauri 2.10 (Rust) + Svelte 5 + TypeScript + CodeMirror 6. ~12,700 LOC. Beta, installed in /Applications, and the app I write in every day. 62 commits over three months, 55 co-authored with Claude.</em></p>
+<h2 id="the-production-pipeline-write-to-master-no-manual-seams">The production pipeline — write to master, no manual seams</h2>
+<p class="action">The piece I’m proudest of, because no one designed it top-down — it accreted from solving one inefficiency at a time until the whole path was automated. The master Fountain script is the single source of truth; everything downstream is regenerable from it. The pipeline parses the script, force-aligns it against a recorded take, splits the audio into per-character REAPER tracks, runs AI voice conversion and cleanup, masters through Auphonic, and lays up the mix. What used to be a day of manual editing between “recorded” and “produced” is now a chain of hotkeys.</p>
+<p class="action">The engineering runs deeper than the surface suggests. The character-split engine is a real package with a maintained test suite, not a script. Auphonic mastering runs as a live background daemon. The ElevenLabs integration is a full voice-library manager, not a one-off API call. Underneath sit local ML stages — Whisper for transcription, Montreal Forced Aligner for alignment, pyannote for diarization — and hardware control down to the RME interface over OSC.</p>
+<p class="action"><em>Python + shell + REAPER Lua. ElevenLabs (voice AI) and Auphonic (mastering) integrations; Whisper / MFA / pyannote locally. Functional and in production use end-to-end. The character-split core carries a ~1,900-LOC pytest suite — the strongest engineering-maturity signal in the whole studio.</em></p>
+<h2 id="the-publishing-stack-desktop-to-distributed-by-hotkey">The publishing stack — desktop to distributed, by hotkey</h2>
+<p class="action">The last seam was getting finished work out the door. This stack ships written, audio, and video content to the web from the desktop: Cloudflare R2/CDN with edge purging, GitHub Pages, a Ghost newsletter with an embedded audio player generated straight from markdown + audio, and a podcast host — each wired to a keystroke, each self-logging every URL it publishes.</p>
+<p class="action"><em>Python + shell over Cloudflare, GitHub Pages, and Transistor. In active use; 102 posts logged to date.</em></p>
+<h2 id="supporting-systems">Supporting systems</h2>
+<p class="action">Beneath the headline tools is the connective tissue that makes a one-person studio actually run:</p>
+<hr class="section-break">
+<h1 id="act-ii-the-work">Act II — The Work</h1>
+<p class="action">What the studio exists to make. Original serialized audio drama and short-form work — some fully produced, most in active development toward release.</p>
+<h2 id="underworld-benjamin-the-sorcerer-original-serialized-audio-drama">Underworld / <em>Benjamin the Sorcerer</em> — original serialized audio drama</h2>
+<p class="action">The flagship. A planned three seasons of roughly twenty-minute episodes: a seven-year-old sorcerer follows his abducted parents into the Underworld, a land of the dead running on a memory-erasing drug economy. I pitch it as <em>His Dark Materials</em> meets the first time you saw <em>Star Wars</em>.</p>
+<p class="action">It’s not just a script — it’s a realized world. An Obsidian story bible of ~78,000 active words holds character bios, world lore, a thematic spine, and craft notes on the sound signatures and the magic system. Episode one is written and its season architecture is locked. There’s a produced trailer with per-character voices, a composer pitch deck built for Mark Korven, and a full business plan for the venture. This is also where the Claude collaboration is most deliberately governed: the bible’s “Rules for Claude” keep Claude as archivist and me as author.</p>
+<p class="action"><em>In active development, partially produced. Season architecture locked, E01 complete, trailer and sample scenes produced, not yet released.</em></p>
+<h2 id="the-other-city-original-comedy-audio-drama"><em>The Other City</em> — original comedy audio drama</h2>
+<p class="action">A surreal comedy radio play. Episode one, “My Old Man,” is in active production: a ~4,400-word beat sheet, the script through half a dozen drafts, five original in-story songs composed, and per-character voices recorded and modeled.</p>
+<p class="action"><em>In production, one episode.</em></p>
+<h2 id="short-form-and-produced-work">Short-form and produced work</h2>
+<ul>
+<li><strong>The Evening News</strong> — a recurring absurdist fake-local-news broadcast; four episodes produced and finished, doubling as newsletter content.</li>
+<li><strong>Produced collections</strong> — a running set of novelty songs generated from my own lyrics and mastered in REAPER; a handful of original children’s pieces, some co-credited with my son; produced short readings and Greek-myth adaptations.</li>
+<li><strong>Literary recitations</strong> — a large body of voice performances of published and public-domain writing (Frost, Stevens, Eliot, Poe, and others). Worth distinguishing clearly: these are performances of others’ work, not original authorship — the VO craft, not the writing.</li>
+</ul>
+<hr class="section-break">
+<p class="action"><em>Everything here is local-first and single-user by design — built for one creator to make his own work, with cloud services used as instruments rather than as the product. The studio and the stories are the same impulse expressed twice: I wanted to make a particular kind of thing, found the friction in my way, and got to fix it instead of living with it.</em></p>
+</body>
+</html>
